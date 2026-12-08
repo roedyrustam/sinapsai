@@ -103,6 +103,7 @@ export class VirtualKeyError extends Error {
 
 interface UsageWindowEntry {
   timestamp: number;
+  requests: number;
   tokens: number;
 }
 
@@ -370,14 +371,17 @@ export class VirtualKeyManager {
     );
     this.usageWindows.set(record.id, history);
 
-    if (record.maxRpm !== undefined && history.length >= record.maxRpm) {
-      return {
-        allowed: false,
-        statusCode: 429,
-        reason: `RPM limit (${record.maxRpm}/min) exceeded for virtual key '${record.name}'`,
-        keyId: record.id,
-        tenantId: record.tenantId,
-      };
+    if (record.maxRpm !== undefined) {
+      const windowRequests = history.reduce((sum, e) => sum + e.requests, 0);
+      if (windowRequests >= record.maxRpm) {
+        return {
+          allowed: false,
+          statusCode: 429,
+          reason: `RPM limit (${record.maxRpm}/min) exceeded for virtual key '${record.name}'`,
+          keyId: record.id,
+          tenantId: record.tenantId,
+        };
+      }
     }
 
     const windowTokens = history.reduce((sum, e) => sum + e.tokens, 0);
@@ -393,7 +397,11 @@ export class VirtualKeyManager {
     }
 
     // Record request slot immediately in the sliding window
-    history.push({ timestamp: now, tokens: context?.estimatedTokens ?? 0 });
+    history.push({
+      timestamp: now,
+      requests: 1,
+      tokens: context?.estimatedTokens ?? 0,
+    });
     record.lastUsedAt = now;
     record.totalRequests += 1;
     await this.persistRecord(record);
@@ -421,7 +429,7 @@ export class VirtualKeyManager {
 
     if (tokens > 0) {
       const history = this.usageWindows.get(keyId) || [];
-      history.push({ timestamp: Date.now(), tokens });
+      history.push({ timestamp: Date.now(), requests: 0, tokens });
       this.usageWindows.set(keyId, history);
     }
 

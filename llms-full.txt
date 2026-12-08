@@ -1,6 +1,6 @@
 # SinapsAI — Comprehensive Technical Specification & Full LLM Reference (llms-full.txt)
 
-> **Version**: 3.6.0  
+> **Version**: 4.0.0  
 > **Author**: Roedy Rustam <roedyrustam.id@gmail.com>  
 > **Copyright**: 2026 Roedy Rustam. All Rights Reserved.  
 > **License**: MIT  
@@ -408,7 +408,22 @@ const embedding = await sinaps.textEmbeddingModel('text-embedding-3-small').doEm
 
 ---
 
-## 8. Catalog of All 49 Examples
+## 7.5. v4.0.0 Modular Subpaths, Virtual Keys, Structured Outputs & MCP Resources
+
+- **Modular Subpath Exports**: Import only what you need with full ESM/CJS/TypeScript `typesVersions` support:
+  - `sinapsai/providers` — all 15 LLM providers + `BaseProvider`
+  - `sinapsai/mcp` — `McpToolBridge`, `McpClientConnector`, `AutonomousDriftHealer`
+  - `sinapsai/rag` — `HybridRagEngine`, `EpisodicMemory`, `KnowledgeGraph`, `CognitiveBrain`, `FaithfulnessSentinel`
+  - `sinapsai/swarm` — `AgentSwarm`, `AgentPersonaRegistry`, `TournamentConsensusEngine`, `ConsensusEngine`, `DurableWorkflowEngine`
+  - `sinapsai/ai-sdk` — Vercel AI SDK `LanguageModelV1`, `LanguageModelV2` (v5), `LanguageModelV3` (v6), `EmbeddingModelV1`
+- **Multi-Tenant Virtual Keys (`client.virtualKeys`)**: Issue SHA-256 hashed `sk-sinaps-...` keys with `allowedModels`, `allowedProviders`, `maxBudgetUsd`, `maxRpm`, `maxTpm`, `expiresAt`, `rotateKey`, `revokeKey`, and distributed `StateStorage` sync. Pass `virtualKey` on `client.chat.completions.create()` or `client.embeddings.create()` for automatic enforcement and post-response USD spend attribution.
+- **Self-Healing Structured Outputs (`client.chat.completions.createStructured<T>()`)**: Combines `jsonSchema()`, `tryExtractJson()`, and `validateSchema()` with automatic `maxRetries` self-correction loops.
+- **MCP `2025-06-18` Resources, Prompts & Elicitation**: Register resources (`client.mcp.registerResource`), prompt templates (`client.mcp.registerPrompt`), and elicitation handlers (`client.mcp.setElicitationHandler`). `SinapsClient` auto-registers `sinaps://models/frontier` and `sinaps://knowledge-graph/stats`.
+- **Realtime Auto-Tool-Calling & Qwen-Omni Live**: Pass `mcpBridge` and `onToolCall` to `client.realtime.connect({ provider: 'openai' | 'gemini' | 'qwen' })` for hands-free bidirectional tool execution during live voice/video sessions.
+
+---
+
+## 8. Catalog of All 53 Examples
 
 | Example File | Description |
 |---|---|
@@ -471,7 +486,7 @@ const embedding = await sinaps.textEmbeddingModel('text-embedding-3-small').doEm
 ## 9. Verification & Quality Metrics
 
 - **Total Test Suites**: 68
-- **Total Unit & Integration Tests**: 691 passing (100% pass rate)
+- **Total Unit & Integration Tests**: 693 passing (100% pass rate)
 - **Linter Status**: 100% compliant with Biome v2 across 151 source files (0 errors, 0 warnings)
 - **TypeScript**: Strict mode across `src/` & `examples/` with declarations emitted
 - **Runtime Dependencies**: `0` (Zero external dependencies)

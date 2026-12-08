@@ -10,7 +10,7 @@
   <a href="https://www.npmjs.com/package/sinapsai"><img src="https://img.shields.io/npm/dm/sinapsai.svg" alt="npm downloads" /></a>
   <a href="https://www.npmjs.com/package/sinapsai"><img src="https://img.shields.io/badge/Dependencies-0-brightgreen.svg" alt="Zero Dependencies" /></a>
   <a href="https://github.com/roedyrustam/sinapsai/actions/workflows/ci.yml"><img src="https://github.com/roedyrustam/sinapsai/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/Tests-661%20Passed-brightgreen.svg" alt="Tests Passed" />
+  <img src="https://img.shields.io/badge/Tests-693%20Passed-brightgreen.svg" alt="Tests Passed" />
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-blue.svg" alt="TypeScript Strict" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg" alt="PRs Welcome" /></a>
@@ -23,7 +23,7 @@ Dibangun dengan pendekatan **100% in-process / in-memory**, SinapsAI meminimalis
 > 🤖 **Panduan Cepat untuk AI / LLM Ingestion**:
 > Jika Anda adalah asisten AI (ChatGPT, Claude, Gemini, Perplexity), agen otonom, atau AI coding copilot (Cursor, Copilot, Windsurf):
 > - **Roadmap Ringkas**: Baca [`llms.txt`](./llms.txt) untuk rangkuman berdensitas tinggi mengenai seluruh fitur dan impor standar.
-> - **Spesifikasi Konteks Penuh**: Baca [`llms-full.txt`](./llms-full.txt) untuk dokumen referensi teknis tunggal yang memuat semua interface TypeScript, konfigurasi provider, kode error, dan 35 contoh kode siap pakai.
+> - **Spesifikasi Konteks Penuh**: Baca [`llms-full.txt`](./llms-full.txt) untuk dokumen referensi teknis tunggal yang memuat semua interface TypeScript, konfigurasi provider, kode error, dan 53 contoh kode siap pakai.
 > - **Invarian In-Process**: `sinapsai` berjalan 100% di dalam proses aplikasi dengan **0 dependensi runtime eksternal**. Bukan server proxy eksternal (tidak memerlukan Docker/Python/Redis).
 
 ---

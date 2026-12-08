@@ -6,7 +6,7 @@
 - **License**: MIT
 - **Runtime Dependencies**: 0 (Zero external dependencies, pure Web Standards)
 - **Overhead**: < 5ms in-process execution overhead, sub-millisecond cache hits (<0.08ms clustered cache)
-- **Test Suite**: 691 unit & integration tests passing across 68 test suites (100% pass rate)
+- **Test Suite**: 693 unit & integration tests passing across 68 test suites (100% pass rate)
 - **Quality**: 100% Biome Clean across 151 files, TypeScript strict mode
 
 ## Core Capabilities
@@ -28,7 +28,11 @@
 - **Speculative Multi-Draft Consensus & AI Arbitration (`client.consensus.create`)**: Parallel speculative drafting across diverse models, in-process pairwise cosine similarity, and automatic escalation to a Supreme AI Judge Model upon divergence.
 - **In-Process Episodic Vector Memory (`client.memory`)**: Long-term fact store with multi-tenant user isolation, subword n-gram cosine matching, and dynamic prompt injection (`injectIntoMessages`).
 - **In-Process Hybrid RAG (`client.rag`)**: Okapi BM25 keyword precision + dense vector cosine similarity combined via Reciprocal Rank Fusion (RRF) with semantic paragraph chunking.
-- **Real-Time Multimodal Voice & WebSocket Client (`client.realtime.connect`)**: Zero-dependency native WebSocket connectivity to OpenAI Realtime GA (`gpt-realtime`) and Gemini Live `v1beta` (`BidiGenerateContent`, `gemini-3.1-flash-live-preview`, `sendVideoFrame`, `serverContent` thinking/transcription/interruption) with bi-directional audio/text delta streaming.
+- **Modular Tree-Shakeable Subpaths**: `sinapsai` (full), `sinapsai/providers`, `sinapsai/mcp`, `sinapsai/rag`, `sinapsai/swarm`, and `sinapsai/ai-sdk` — 100% Edge-pure Web Standards (`node:http` and `node:child_process` are lazily loaded only when starting local Node servers/stdio).
+- **Multi-Tenant Virtual API Keys (`client.virtualKeys`)**: SHA-256 hashed `sk-sinaps-...` keys with Model/Provider ACLs, USD budget caps, sliding-window RPM/TPM, rotation, revocation, and distributed `StateStorage` sync, wired into `request.virtualKey` and `/v1/keys` REST API.
+- **Self-Healing Typed Structured Outputs (`client.chat.completions.createStructured<T>()`)**: Automatic schema validation (Standard Schema v1, Zod, SinapsAI `s`, JSON Schema) with targeted self-correction retry loops.
+- **Full MCP `2025-06-18` Protocol Suite (`client.mcp`)**: `tools/*`, `resources/list`, `resources/read` (with built-in `sinaps://models/frontier` & `sinaps://knowledge-graph/stats`), `prompts/list`, `prompts/get`, `elicitation/create`, `sampling/createMessage`, and `'streamable-http'`.
+- **Real-Time Multimodal Voice & WebSocket Client (`client.realtime.connect`)**: Zero-dependency native WebSocket connectivity to OpenAI Realtime GA (`gpt-realtime`), Alibaba Qwen-Omni Live (`qwen3-omni-flash-realtime`), and Gemini Live `v1beta` (`BidiGenerateContent`, `gemini-3.1-flash-live-preview`, `sendVideoFrame`, `serverContent` thinking/transcription/interruption) with hands-free bidirectional `McpToolBridge` auto-tool-calling (`mcpBridge`, `onToolCall`).
 - **Agent Swarm with Micro-Economy Wallets (`client.swarm`)**: Role-based autonomous specialists, A2A handoffs (`transfer_to_<agent>`), parallel fan-out with atomic context deep-merge (`deepMergeContext`), hard USD & token budget wallets per agent (`SwarmAgentWallet`), dynamic `reasoningEffort`/`thinkingLevel`, and Linux Foundation A2A Agent Card exporter (`exportAgentCards()`).
 - **MCP `2025-06-18` Tool Bridge, Streamable HTTP & Sampling (`client.mcp`, `McpToolBridge`, `McpClientConnector`)**: Protocol negotiation for `'2025-06-18'`, `sampling/createMessage` server-initiated sampling RPC + default handler in `SinapsClient`, `'streamable-http'` transport with `Mcp-Session-Id` & SSE responses, automatic argument coercion, and schema-guided self-healing hints (`AutonomousDriftHealer`).
 - **6 Dynamic Routing Strategies**: `adaptive` (smart-hybrid multi-factor reliability/latency/cost), `lowest-cost` (dual-pricing prompt vs completion tokens), `lowest-latency` (moving average latency with auto-probing), `failover` (strict priority), `load-balance` (round-robin).
@@ -120,4 +124,4 @@ for await (const chunk of stream) {
 - Complete English README: [README.md](README.md)
 - Complete Indonesian README: [README.id.md](README.id.md)
 - Version Roadmap: [ROADMAP.md](ROADMAP.md)
-- 49 Executable Examples: [examples/](examples/)
+- 53 Executable Examples: [examples/](examples/)

@@ -179,4 +179,26 @@ describe('VirtualKeyManager (Multi-Tenant Virtual API Keys)', () => {
 
     sharedStorage.destroy();
   });
+
+  it('does not double-count RPM when recordSpend is called after authorizeRequest', async () => {
+    const manager = new VirtualKeyManager();
+    const { apiKey, record } = await manager.issueKey({
+      name: 'Accurate RPM Tenant',
+      tenantId: 'tenant-rpm',
+      maxRpm: 2,
+    });
+
+    const auth1 = await manager.authorizeRequest(apiKey);
+    expect(auth1.allowed).toBe(true);
+    manager.recordSpend(record.id, 0.001, 250);
+
+    const auth2 = await manager.authorizeRequest(apiKey);
+    expect(auth2.allowed).toBe(true);
+    manager.recordSpend(record.id, 0.001, 250);
+
+    // 3rd request within 60s should be the first one to hit maxRpm: 2
+    const auth3 = await manager.authorizeRequest(apiKey);
+    expect(auth3.allowed).toBe(false);
+    expect(auth3.statusCode).toBe(429);
+  });
 });

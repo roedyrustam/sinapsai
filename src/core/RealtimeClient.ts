@@ -250,11 +250,36 @@ export class RealtimeSession {
   }
 
   /**
-   * Parses and dispatches incoming WebSocket message events.
+   * Parses and dispatches incoming WebSocket message events (text or binary UTF-8 frames).
    */
   private handleIncomingMessage(rawData: unknown): void {
     try {
-      const text = typeof rawData === 'string' ? rawData : String(rawData);
+      if (typeof Blob !== 'undefined' && rawData instanceof Blob) {
+        void rawData.text().then(
+          (decoded) => this.handleIncomingMessage(decoded),
+          () => {
+            // Discard unreadable Blob frame
+          },
+        );
+        return;
+      }
+
+      let text: string;
+      if (typeof rawData === 'string') {
+        text = rawData;
+      } else if (rawData instanceof ArrayBuffer) {
+        text = new TextDecoder().decode(rawData);
+      } else if (ArrayBuffer.isView(rawData)) {
+        text = new TextDecoder().decode(
+          new Uint8Array(
+            rawData.buffer as ArrayBuffer,
+            rawData.byteOffset,
+            rawData.byteLength,
+          ),
+        );
+      } else {
+        text = String(rawData);
+      }
       // biome-ignore lint/suspicious/noExplicitAny: dynamic wire event payload
       const parsed = JSON.parse(text) as Record<string, any>;
       this.options.onRawMessage?.(parsed);

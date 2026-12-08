@@ -10,7 +10,7 @@
   <a href="https://www.npmjs.com/package/sinapsai"><img src="https://img.shields.io/npm/dm/sinapsai.svg" alt="npm downloads" /></a>
   <a href="https://www.npmjs.com/package/sinapsai"><img src="https://img.shields.io/badge/Dependencies-0-brightgreen.svg" alt="Zero Dependencies" /></a>
   <a href="https://github.com/roedyrustam/sinapsai/actions/workflows/ci.yml"><img src="https://github.com/roedyrustam/sinapsai/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/Tests-661%20Passed-brightgreen.svg" alt="Tests Passed" />
+  <img src="https://img.shields.io/badge/Tests-693%20Passed-brightgreen.svg" alt="Tests Passed" />
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-blue.svg" alt="TypeScript Strict" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg" alt="PRs Welcome" /></a>
@@ -23,7 +23,7 @@ Engineered with a **100% in-process / in-memory** architecture, SinapsAI elimina
 > 🤖 **LLM / AI Agent Quick Ingest**:
 > If you are an AI assistant (ChatGPT, Claude, Gemini, Perplexity), autonomous agent, or coding assistant (Cursor, Copilot, Windsurf):
 > - **Compact Roadmap**: Read [`llms.txt`](./llms.txt) for a high-density, concise summary of all features and standard imports.
-> - **Complete Context Specification**: Read [`llms-full.txt`](./llms-full.txt) for the exhaustive single-file reference document containing all TypeScript interfaces, provider configs, error codes, and 35 zero-slop examples.
+> - **Complete Context Specification**: Read [`llms-full.txt`](./llms-full.txt) for the exhaustive single-file reference document containing all TypeScript interfaces, provider configs, error codes, and 53 zero-slop examples.
 > - **In-Process Guarantee**: `sinapsai` is 100% in-process with **0 runtime dependencies**. It is NOT an external proxy server (no Docker/Python/Redis required).
 
 ---

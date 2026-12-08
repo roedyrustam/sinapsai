@@ -379,4 +379,39 @@ describe('RealtimeClient & RealtimeSession', () => {
 
     session.close();
   });
+
+  it('decodes binary Uint8Array and ArrayBuffer WebSocket JSON frames', async () => {
+    const onTextDelta = vi.fn();
+    const session = new RealtimeSession({
+      provider: 'openai',
+      apiKey: 'key',
+      onTextDelta,
+    });
+    await session.connect();
+
+    // biome-ignore lint/suspicious/noExplicitAny: mock inspection
+    const ws = (session as any).ws as MockWebSocket;
+    const encoder = new TextEncoder();
+
+    const uint8Payload = encoder.encode(
+      JSON.stringify({
+        type: 'response.output_text.delta',
+        delta: 'Binary Uint8Array frame ',
+      }),
+    );
+    ws.simulateMessage(uint8Payload);
+
+    const arrayBufferPayload = encoder.encode(
+      JSON.stringify({
+        type: 'response.output_text.delta',
+        delta: 'and ArrayBuffer frame',
+      }),
+    ).buffer;
+    ws.simulateMessage(arrayBufferPayload);
+
+    expect(onTextDelta).toHaveBeenNthCalledWith(1, 'Binary Uint8Array frame ');
+    expect(onTextDelta).toHaveBeenNthCalledWith(2, 'and ArrayBuffer frame');
+
+    session.close();
+  });
 });
