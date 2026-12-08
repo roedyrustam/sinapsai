@@ -1,4 +1,4 @@
-# TECH_DEBT_REPORT — SinapsAI v4.0.0
+# TECH_DEBT_REPORT — SinapsAI v4.1.0
 
 ## Audit Summary
 - **Code Duplication & DRY Enforcement**: Codebase audited and consolidated across modular domain engines (`FrontierModelRegistry`, `VisionOptimizer`, `SpeculativeStreamVerifier`, `AgentPersonaRegistry`, `ClusteredSemanticCache`, `TournamentConsensusEngine`, `KvCacheOptimizer`, `SemanticRouter`, `DatasetDistiller`, `CognitiveBrain`, `McpClientConnector`, `AutonomousDriftHealer`, `tracingExporter`, `AgentSwarm`, `LlmOptimizer`, `DurableWorkflowEngine`, `KnowledgeGraph`, `LlmEvals`, `AwsBedrockProvider`, `AzureOpenAiProvider`, and shared Vercel AI SDK V2/V3 converter/stream pipeline in `SinapsLanguageModelV2.ts`). Centralized version constant `SINAPSAI_VERSION` (`src/version.ts`) eliminates version string drift across telemetry, CLI, A2A Agent Cards, and MCP handshakes.
@@ -12,4 +12,4 @@
 - **Frontier API Protocol Parity**: Implemented OpenAI Responses API (`/v1/responses`), GPT-5 `max_completion_tokens` & `developer` role, Anthropic Adaptive Thinking (`type: 'adaptive'` + `output_config.effort`), native `output_config.format` `json_schema`, 1h cache TTL, Gemini 4 `thinkingLevel` & `thoughtSignature` preservation, Gemini Live `v1beta` `BidiGenerateContent`, OpenAI Realtime GA events, MCP `2025-06-18` Streamable HTTP & `sampling/createMessage`, and Vercel AI SDK v5 (`LanguageModelV2`) & v6 (`LanguageModelV3`) adapters.
 - **Example 49 & Frontier Test Suite (`examples/49-frontier-llm-2026-control-plane.ts`)**: Added runnable frontier demonstration and expanded unit tests covering every upgraded provider, protocol, optimizer, router metric, and CLI HTTP/MCP endpoint.
 
-**Status**: Zero Technical Debt Audit Passed (`693/693` tests across `68` suites, 0 Biome errors/warnings across `151` files, 0 TypeScript errors across `src/` & `examples/`, ESM+CJS+d.ts build clean). The codebase is Production-Ready (`v4.0.0`).
+**Status**: Zero Technical Debt Audit Passed (`698/698` tests across `68` suites, 0 Biome errors/warnings across `151` files, 0 TypeScript errors across `src/` & `examples/`, ESM+CJS+d.ts build clean). The codebase is Production-Ready (`v4.1.0`).

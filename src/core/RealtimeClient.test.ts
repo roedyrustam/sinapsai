@@ -414,4 +414,38 @@ describe('RealtimeClient & RealtimeSession', () => {
 
     session.close();
   });
+
+  it('supports autoReconnect on unexpected close and heartbeat keepalive frames', async () => {
+    const onReconnecting = vi.fn();
+    const onReconnected = vi.fn();
+
+    const session = new RealtimeSession({
+      provider: 'openai',
+      apiKey: 'key',
+      autoReconnect: true,
+      maxReconnectAttempts: 2,
+      reconnectDelayMs: 15,
+      heartbeatIntervalMs: 15,
+      onReconnecting,
+      onReconnected,
+    });
+    await session.connect();
+
+    // Wait for at least one heartbeat keepalive
+    await new Promise((r) => setTimeout(r, 25));
+    // biome-ignore lint/suspicious/noExplicitAny: mock inspection
+    const ws1 = (session as any).ws as MockWebSocket;
+    expect(ws1.sentMessages.length).toBeGreaterThanOrEqual(2);
+
+    // Simulate unexpected drop (without calling session.close())
+    ws1.close();
+
+    await new Promise((r) => setTimeout(r, 40));
+    expect(onReconnecting).toHaveBeenCalledWith(1, 15);
+    expect(onReconnected).toHaveBeenCalledTimes(1);
+    expect(session.connected).toBe(true);
+
+    session.close();
+    expect(session.connected).toBe(false);
+  });
 });

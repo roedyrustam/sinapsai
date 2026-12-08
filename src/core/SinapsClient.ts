@@ -55,6 +55,7 @@ import {
 import {
   extractJsonFromText,
   tryExtractJson,
+  tryParsePartialJson,
 } from '../utils/structuredOutput.js';
 import {
   exportOtelTraces,
@@ -1212,6 +1213,111 @@ export class SinapsClient {
           '',
           lastParsed,
         );
+      },
+
+      /**
+       * Streams a chat completion with incremental partial JSON parsing and final schema validation.
+       */
+      streamStructured: <T = never, TSchema = unknown>(
+        request: Omit<
+          CreateChatCompletionRequestNonStreaming,
+          'responseFormat'
+        > & {
+          schema: TSchema;
+          schemaName?: string;
+          schemaDescription?: string;
+          strict?: boolean;
+        },
+      ): AsyncGenerator<
+        {
+          partial: Partial<
+            [T] extends [never]
+              ? TSchema extends import('../utils/schema.js').SchemaNode<infer U>
+                ? U
+                : unknown
+              : T
+          > | null;
+          delta: string;
+          rawText: string;
+          done: boolean;
+          data?: [T] extends [never]
+            ? TSchema extends import('../utils/schema.js').SchemaNode<infer U>
+              ? U
+              : unknown
+            : T;
+          chunk?: UnifiedApiStreamChunk;
+        },
+        void,
+        unknown
+      > => {
+        const self = this;
+        type ResolvedData = [T] extends [never]
+          ? TSchema extends import('../utils/schema.js').SchemaNode<infer U>
+            ? U
+            : unknown
+          : T;
+
+        return (async function* () {
+          const {
+            schema,
+            schemaName = 'structured_output',
+            schemaDescription,
+            strict,
+            ...restReq
+          } = request;
+
+          const format = jsonSchema(schemaName, schema, {
+            description: schemaDescription,
+            strict,
+          });
+
+          const stream = (await self.chat.completions.create({
+            ...restReq,
+            stream: true,
+            responseFormat: format,
+          })) as AsyncIterable<UnifiedApiStreamChunk>;
+
+          let rawText = '';
+          let lastPartial: Partial<ResolvedData> | null = null;
+
+          for await (const chunk of stream) {
+            const delta = chunk.choices?.[0]?.delta?.content ?? '';
+            if (delta) {
+              rawText += delta;
+              lastPartial =
+                tryParsePartialJson<Partial<ResolvedData>>(rawText) ??
+                lastPartial;
+            }
+            yield {
+              partial: lastPartial,
+              delta,
+              rawText,
+              done: false,
+              chunk,
+            };
+          }
+
+          const finalParsed = tryExtractJson<unknown>(rawText) ?? {};
+          const validation = await validateSchema<ResolvedData>(
+            schema,
+            finalParsed,
+          );
+          if (!validation.success) {
+            throw new SchemaValidationError(
+              `Structured stream validation failed: ${validation.errors.join('; ')}`,
+              '',
+              finalParsed,
+            );
+          }
+
+          yield {
+            partial: validation.data as Partial<ResolvedData>,
+            delta: '',
+            rawText,
+            done: true,
+            data: validation.data,
+          };
+        })();
       },
 
       /**

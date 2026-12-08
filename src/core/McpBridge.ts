@@ -211,6 +211,54 @@ export interface McpResourceDefinition extends McpResourceMetadata {
     | { text?: string; blob?: string; mimeType?: string };
 }
 
+export interface McpResourceTemplateMetadata {
+  uriTemplate: string;
+  name: string;
+  description?: string;
+  mimeType?: string;
+}
+
+export interface McpResourceTemplateDefinition
+  extends McpResourceTemplateMetadata {
+  read: (
+    params: Record<string, string>,
+    uri: string,
+  ) =>
+    | Promise<string | { text?: string; blob?: string; mimeType?: string }>
+    | string
+    | { text?: string; blob?: string; mimeType?: string };
+}
+
+function matchUriTemplate(
+  template: string,
+  uri: string,
+): Record<string, string> | null {
+  const paramNames: string[] = [];
+  let pattern = '^';
+  let lastIdx = 0;
+  const tokenRegex = /\{([^}]+)\}/g;
+  let tokenMatch: RegExpExecArray | null = tokenRegex.exec(template);
+  while (tokenMatch !== null) {
+    pattern += template
+      .slice(lastIdx, tokenMatch.index)
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    paramNames.push(tokenMatch[1]);
+    pattern += '([^/]+)';
+    lastIdx = tokenMatch.index + tokenMatch[0].length;
+    tokenMatch = tokenRegex.exec(template);
+  }
+  pattern += template.slice(lastIdx).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  pattern += '$';
+
+  const match = uri.match(new RegExp(pattern));
+  if (!match) return null;
+  const params: Record<string, string> = {};
+  for (let i = 0; i < paramNames.length; i++) {
+    params[paramNames[i]] = decodeURIComponent(match[i + 1]);
+  }
+  return params;
+}
+
 export interface McpPromptArgument {
   name: string;
   description?: string;
@@ -257,6 +305,9 @@ export type McpElicitationHandler = (
 export class McpToolBridge {
   private tools = new Map<string, McpToolDefinition>();
   private resources = new Map<string, McpResourceDefinition>();
+  private resourceTemplates = new Map<string, McpResourceTemplateDefinition>();
+  private resourceSubscriptions = new Set<string>();
+  private resourceUpdateListeners = new Set<(uri: string) => void>();
   private prompts = new Map<string, McpPromptDefinition>();
   private samplingHandler?: McpSamplingHandler;
   private elicitationHandler?: McpElicitationHandler;
@@ -324,6 +375,60 @@ export class McpToolBridge {
     );
   }
 
+  /**
+   * Registers a parameterized MCP Resource Template (`resources/templates/list`, `resources/read`).
+   */
+  public registerResourceTemplate(
+    template: McpResourceTemplateDefinition,
+  ): this {
+    if (!template.uriTemplate || !template.name) {
+      throw new Error(
+        'MCP resource template must specify a non-empty uriTemplate and name.',
+      );
+    }
+    this.resourceTemplates.set(template.uriTemplate, template);
+    return this;
+  }
+
+  public listResourceTemplates(): McpResourceTemplateMetadata[] {
+    return Array.from(this.resourceTemplates.values()).map(
+      ({ uriTemplate, name, description, mimeType }) => ({
+        uriTemplate,
+        name,
+        ...(description ? { description } : {}),
+        ...(mimeType ? { mimeType } : {}),
+      }),
+    );
+  }
+
+  public subscribeResource(uri: string): this {
+    this.resourceSubscriptions.add(uri);
+    return this;
+  }
+
+  public unsubscribeResource(uri: string): boolean {
+    return this.resourceSubscriptions.delete(uri);
+  }
+
+  public getSubscribedResources(): string[] {
+    return Array.from(this.resourceSubscriptions);
+  }
+
+  public onResourceUpdated(listener: (uri: string) => void): () => void {
+    this.resourceUpdateListeners.add(listener);
+    return () => {
+      this.resourceUpdateListeners.delete(listener);
+    };
+  }
+
+  public notifyResourceUpdated(uri: string): boolean {
+    if (!this.resourceSubscriptions.has(uri)) return false;
+    for (const listener of this.resourceUpdateListeners) {
+      listener(uri);
+    }
+    return true;
+  }
+
   public async readResource(uri: string): Promise<{
     uri: string;
     mimeType?: string;
@@ -331,23 +436,44 @@ export class McpToolBridge {
     blob?: string;
   }> {
     const def = this.resources.get(uri);
-    if (!def) {
-      throw new Error(`Resource not found: ${uri}`);
-    }
-    const raw = await def.read();
-    if (typeof raw === 'string') {
+    if (def) {
+      const raw = await def.read();
+      if (typeof raw === 'string') {
+        return {
+          uri,
+          mimeType: def.mimeType || 'text/plain',
+          text: raw,
+        };
+      }
       return {
         uri,
-        mimeType: def.mimeType || 'text/plain',
-        text: raw,
+        mimeType: raw.mimeType || def.mimeType || 'application/json',
+        ...(raw.text !== undefined ? { text: raw.text } : {}),
+        ...(raw.blob !== undefined ? { blob: raw.blob } : {}),
       };
     }
-    return {
-      uri,
-      mimeType: raw.mimeType || def.mimeType || 'application/json',
-      ...(raw.text !== undefined ? { text: raw.text } : {}),
-      ...(raw.blob !== undefined ? { blob: raw.blob } : {}),
-    };
+
+    for (const tpl of this.resourceTemplates.values()) {
+      const params = matchUriTemplate(tpl.uriTemplate, uri);
+      if (params) {
+        const raw = await tpl.read(params, uri);
+        if (typeof raw === 'string') {
+          return {
+            uri,
+            mimeType: tpl.mimeType || 'text/plain',
+            text: raw,
+          };
+        }
+        return {
+          uri,
+          mimeType: raw.mimeType || tpl.mimeType || 'application/json',
+          ...(raw.text !== undefined ? { text: raw.text } : {}),
+          ...(raw.blob !== undefined ? { blob: raw.blob } : {}),
+        };
+      }
+    }
+
+    throw new Error(`Resource not found: ${uri}`);
   }
 
   /**
@@ -796,8 +922,8 @@ export class McpToolBridge {
         const capabilities: Record<string, unknown> = {
           tools: {},
         };
-        if (this.resources.size > 0) {
-          capabilities.resources = {};
+        if (this.resources.size > 0 || this.resourceTemplates.size > 0) {
+          capabilities.resources = { subscribe: true };
         }
         if (this.prompts.size > 0) {
           capabilities.prompts = {};
@@ -833,7 +959,17 @@ export class McpToolBridge {
         };
       }
 
-      case 'resources/read': {
+      case 'resources/templates/list': {
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            resourceTemplates: this.listResourceTemplates(),
+          },
+        };
+      }
+
+      case 'resources/subscribe': {
         const uri = params?.uri;
         if (!uri || typeof uri !== 'string') {
           return {
@@ -845,13 +981,35 @@ export class McpToolBridge {
             },
           };
         }
-        if (!this.resources.has(uri)) {
+        this.subscribeResource(uri);
+        return { jsonrpc: '2.0', id, result: {} };
+      }
+
+      case 'resources/unsubscribe': {
+        const uri = params?.uri;
+        if (!uri || typeof uri !== 'string') {
           return {
             jsonrpc: '2.0',
             id,
             error: {
-              code: -32002,
-              message: `Resource not found: ${uri}`,
+              code: -32602,
+              message: 'Invalid params: "uri" string is required.',
+            },
+          };
+        }
+        this.unsubscribeResource(uri);
+        return { jsonrpc: '2.0', id, result: {} };
+      }
+
+      case 'resources/read': {
+        const uri = params?.uri;
+        if (!uri || typeof uri !== 'string') {
+          return {
+            jsonrpc: '2.0',
+            id,
+            error: {
+              code: -32602,
+              message: 'Invalid params: "uri" string is required.',
             },
           };
         }
@@ -865,13 +1023,14 @@ export class McpToolBridge {
             },
           };
         } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          const isNotFound = msg.startsWith('Resource not found:');
           return {
             jsonrpc: '2.0',
             id,
             error: {
-              code: -32603,
-              message:
-                err instanceof Error ? err.message : 'Failed to read resource.',
+              code: isNotFound ? -32002 : -32603,
+              message: msg,
             },
           };
         }

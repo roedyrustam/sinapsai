@@ -97,6 +97,60 @@ npx tsx examples/29-gemini-context-caching-and-parallel-agents.ts
 # 30. In-Process Multi-Agent Swarm & Agent-to-Agent (A2A) Handoff Protocol
 npx tsx examples/30-multi-agent-swarm-and-a2a-handoff.ts
 
+# 31. Universal LLM Optimization Engine (LLMO: Minification, KV-Cache, Cascading)
+npx tsx examples/31-llm-optimization-llmo.ts
+
+# 32. Speculative Multi-Draft Consensus & Supreme AI Judge Arbitration
+npx tsx examples/32-speculative-consensus-and-arbitration.ts
+
+# 33. Episodic Vector Memory & Multi-Tenant Context Injection
+npx tsx examples/33-episodic-memory-and-context-injection.ts
+
+# 34. In-Process Hybrid RAG (Okapi BM25 + Vector Cosine + RRF)
+npx tsx examples/34-hybrid-rag-bm25-and-vector.ts
+
+# 35. Real-Time Multimodal Voice & WebSocket Client (OpenAI Realtime & Gemini Live)
+npx tsx examples/35-realtime-voice-and-websocket.ts
+
+# 36. Zero-Dependency Schema Builder (s) & Type-Safe Tools
+npx tsx examples/36-schema-builder-and-type-safe-tools.ts
+
+# 37. In-Process Knowledge Graph & GraphRAG Multi-Hop Retrieval
+npx tsx examples/37-in-process-graph-rag.ts
+
+# 38. Durable Agent Workflows with Checkpoints & HITL Suspension
+npx tsx examples/38-durable-agent-workflows.ts
+
+# 39. In-Process LLM Evals, Claim Faithfulness & Toxicity Auditing
+npx tsx examples/39-llm-evals-and-faithfulness.ts
+
+# 40. Cognitive Brain (Tri-Memory Fusion) & Parallel Swarm Map-Reduce
+npx tsx examples/40-cognitive-brain-and-parallel-swarm.ts
+
+# 41. Universal External MCP Client Ingestion & Autonomous Drift Healer
+npx tsx examples/41-mcp-client-ingestion-and-drift-healer.ts
+
+# 42. OpenTelemetry GenAI Semantic Conventions v1.30+ Tracing & Confidence Cascading
+npx tsx examples/42-opentelemetry-genai-tracing-and-confidence-cascading.ts
+
+# 43. AWS Bedrock (SigV4 Converse API) & Azure OpenAI Service
+npx tsx examples/43-aws-bedrock-and-azure-openai.ts
+
+# 44. Steganography Firewall 2.0 & Parallel Swarm Context Deep-Merge
+npx tsx examples/44-steganography-firewall-and-parallel-merge.ts
+
+# 45. Actor-Critic Consensus Swarm Loop & Streaming Durable Workflows
+npx tsx examples/45-actor-critic-consensus-swarm.ts
+
+# 46. Semantic Prompt Router (<0.5ms) & Synthetic Dataset Distiller (DPO & SFT)
+npx tsx examples/46-semantic-router-and-dataset-distiller.ts
+
+# 47. Clustered Semantic Cache, Swarm Tournament Consensus & KV-Cache Prefix Pinning
+npx tsx examples/47-clustered-cache-tournament-and-prefix-pinning.ts
+
+# 48. Multimodal Vision Optimizer, Speculative Stream Verifier & Agent Personas
+npx tsx examples/48-vision-optimizer-speculative-stream-and-personas.ts
+
 # 49. Late-2026 Frontier LLM Control Plane & Multi-Tier Matrix
 npx tsx examples/49-frontier-llm-2026-control-plane.ts
 

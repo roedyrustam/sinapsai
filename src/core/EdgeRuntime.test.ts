@@ -121,4 +121,21 @@ describe('Edge Runtime Certification', () => {
     expect(mockProvider.generateContent).toHaveBeenCalledTimes(1);
     edgeStorage.destroy();
   });
+
+  it('resolves all modular subpath barrels cleanly in Edge environments', async () => {
+    const [providersMod, mcpMod, ragMod, swarmMod, aiSdkMod] =
+      await Promise.all([
+        import('../providers/index.js'),
+        import('../mcp/index.js'),
+        import('../rag/index.js'),
+        import('../swarm/index.js'),
+        import('../ai-sdk/index.js'),
+      ]);
+
+    expect(typeof providersMod.OpenAiProvider).toBe('function');
+    expect(typeof mcpMod.McpToolBridge).toBe('function');
+    expect(typeof ragMod.HybridRagEngine).toBe('function');
+    expect(typeof swarmMod.AgentSwarm).toBe('function');
+    expect(typeof aiSdkMod.createSinapsAI).toBe('function');
+  });
 });

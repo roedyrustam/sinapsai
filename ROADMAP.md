@@ -327,6 +327,13 @@
 - [x] **Full MCP `2025-06-18` & Self-Healing `createStructured<T>()`**: Dukungan `resources/list`, `resources/read` (`sinaps://models/frontier`, `sinaps://knowledge-graph/stats`), `prompts/list`, `prompts/get`, `elicitation/create`, dan loop validasi JSON terstruktur otomatis.
 - [x] **Realtime Auto-Tool-Calling, Qwen-Omni & Dashboard 3.0**: Eksekusi tool `McpToolBridge` hands-free di `RealtimeClient`, provider `'qwen'` (`qwen3-omni-flash-realtime`), endpoint/UI `/api/keys` & `/api/cache` di `DashboardServer` 3.0, Example 53, dan rilis mayor **v4.0.0** (691/691 tests lulus).
 
+## Phase 36: Streaming Structured Outputs, Distributed Atomicity & Realtime Resilience (v4.1.0) - *Completed*
+- [x] **Atomic Distributed VirtualKey RPM & Fix Double-Counting**: Penegakan RPM lintas worker menggunakan `StateStorage.increment()` per menit serta perbaikan agar `recordSpend()` tidak menghitung ulang request ke RPM.
+- [x] **Realtime Auto-Reconnect, Heartbeat & Binary UTF-8 Frame**: Dukungan `autoReconnect` (exponential backoff), `heartbeatIntervalMs`, serta dekoding frame biner (`ArrayBuffer`, `Uint8Array`, `Blob`) pada `RealtimeSession`.
+- [x] **MCP Resource Templates & Subscriptions**: Dukungan `resources/templates/list`, `resources/subscribe`, `resources/unsubscribe`, dan `notifyResourceUpdated()` pada `McpToolBridge`.
+- [x] **Streaming Partial Structured Outputs (`streamStructured<T>()`)**: Ekstraksi objek JSON parsial secara inkremental (`tryParsePartialJson`) selama SSE streaming dengan validasi skema akhir.
+- [x] **Rilis Stabil v4.1.0**: Sinkronisasi `examples/README.md` (53 contoh), sertifikasi subpath Edge, dan **698/698 tests lulus** di 68 suite.
+
 
 
 

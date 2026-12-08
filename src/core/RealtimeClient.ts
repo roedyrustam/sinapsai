@@ -51,11 +51,29 @@ export interface RealtimeConnectOptions {
    */
   instructions?: string;
   /**
+   * Automatically reconnect with exponential backoff on unexpected WebSocket closure.
+   */
+  autoReconnect?: boolean;
+  /**
+   * Maximum reconnection attempts (default: 3).
+   */
+  maxReconnectAttempts?: number;
+  /**
+   * Base reconnection delay in milliseconds (default: 500).
+   */
+  reconnectDelayMs?: number;
+  /**
+   * Optional keepalive heartbeat interval in milliseconds.
+   */
+  heartbeatIntervalMs?: number;
+  /**
    * Event handlers
    */
   onOpen?: () => void;
   onSetupComplete?: () => void;
   onClose?: (code: number, reason: string) => void;
+  onReconnecting?: (attempt: number, delayMs: number) => void;
+  onReconnected?: () => void;
   onError?: (err: Error) => void;
   onTextDelta?: (text: string) => void;
   onThinkingDelta?: (text: string) => void;
@@ -70,6 +88,10 @@ export class RealtimeSession {
   private ws: WebSocket | null = null;
   private options: RealtimeConnectOptions;
   private isAlive = false;
+  private manualClose = false;
+  private reconnectAttempts = 0;
+  private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(options: RealtimeConnectOptions) {
     this.options = options;
@@ -115,6 +137,68 @@ export class RealtimeSession {
    * Establishes real-time WebSocket connection.
    */
   public async connect(): Promise<this> {
+    this.manualClose = false;
+    return this.openSocket(false);
+  }
+
+  private clearTimers(): void {
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    if (this.heartbeatTimer) {
+      clearInterval(this.heartbeatTimer);
+      this.heartbeatTimer = null;
+    }
+  }
+
+  private startHeartbeat(): void {
+    if (this.heartbeatTimer) {
+      clearInterval(this.heartbeatTimer);
+      this.heartbeatTimer = null;
+    }
+    const interval = this.options.heartbeatIntervalMs;
+    if (!interval || interval <= 0) return;
+
+    this.heartbeatTimer = setInterval(() => {
+      if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+      if (this.getProvider() === 'gemini') {
+        this.ws.send(
+          JSON.stringify({
+            clientContent: { turns: [], turnComplete: false },
+          }),
+        );
+      } else {
+        this.ws.send(JSON.stringify({ type: 'session.update', session: {} }));
+      }
+    }, interval);
+  }
+
+  private scheduleReconnect(): void {
+    const maxAttempts = this.options.maxReconnectAttempts ?? 3;
+    if (
+      this.manualClose ||
+      !this.options.autoReconnect ||
+      this.reconnectAttempts >= maxAttempts
+    ) {
+      return;
+    }
+
+    this.reconnectAttempts += 1;
+    const baseDelay = this.options.reconnectDelayMs ?? 500;
+    const delayMs = baseDelay * 2 ** (this.reconnectAttempts - 1);
+    this.options.onReconnecting?.(this.reconnectAttempts, delayMs);
+
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null;
+      if (this.manualClose) return;
+      void this.openSocket(true).catch(() => {
+        this.scheduleReconnect();
+      });
+    }, delayMs);
+  }
+
+  private async openSocket(isReconnect: boolean): Promise<this> {
     const targetUrl = this.resolveUrl();
 
     // Verify WebSocket exists in global environment (Node 22+, Bun, Deno, Browser)
@@ -137,7 +221,13 @@ export class RealtimeSession {
 
         this.ws.onopen = () => {
           this.isAlive = true;
-          this.options.onOpen?.();
+          this.reconnectAttempts = 0;
+          this.startHeartbeat();
+          if (isReconnect) {
+            this.options.onReconnected?.();
+          } else {
+            this.options.onOpen?.();
+          }
 
           // Send initial session configuration
           this.initializeSession();
@@ -146,7 +236,14 @@ export class RealtimeSession {
 
         this.ws.onclose = (event) => {
           this.isAlive = false;
+          if (this.heartbeatTimer) {
+            clearInterval(this.heartbeatTimer);
+            this.heartbeatTimer = null;
+          }
           this.options.onClose?.(event.code, event.reason);
+          if (!this.manualClose && this.options.autoReconnect) {
+            this.scheduleReconnect();
+          }
         };
 
         this.ws.onerror = (_event) => {
@@ -588,6 +685,8 @@ export class RealtimeSession {
    * Closes the real-time WebSocket session.
    */
   public close(): void {
+    this.manualClose = true;
+    this.clearTimers();
     if (this.ws) {
       this.isAlive = false;
       this.ws.close();

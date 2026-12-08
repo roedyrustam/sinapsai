@@ -1,15 +1,15 @@
 'use strict';
 
-var chunkFKBLVBQO_cjs = require('./chunk-FKBLVBQO.cjs');
-var chunkQEKFSB72_cjs = require('./chunk-QEKFSB72.cjs');
-var chunkFXM6QR2P_cjs = require('./chunk-FXM6QR2P.cjs');
-var chunkUXDEFCQW_cjs = require('./chunk-UXDEFCQW.cjs');
+var chunkZ3PXM5YZ_cjs = require('./chunk-Z3PXM5YZ.cjs');
+var chunk2RYHG3G4_cjs = require('./chunk-2RYHG3G4.cjs');
+var chunkEOEGTPUB_cjs = require('./chunk-EOEGTPUB.cjs');
 require('./chunk-EUP4MQRP.cjs');
 var chunkX4KJ57AC_cjs = require('./chunk-X4KJ57AC.cjs');
 var chunkGH6B7K2T_cjs = require('./chunk-GH6B7K2T.cjs');
-var chunk75BKP5Q4_cjs = require('./chunk-75BKP5Q4.cjs');
+var chunkFXM6QR2P_cjs = require('./chunk-FXM6QR2P.cjs');
+var chunkFI6KNWUJ_cjs = require('./chunk-FI6KNWUJ.cjs');
+var chunkWQAWQACW_cjs = require('./chunk-WQAWQACW.cjs');
 var chunkSQYIGFDL_cjs = require('./chunk-SQYIGFDL.cjs');
-var chunkSMYSGG7U_cjs = require('./chunk-SMYSGG7U.cjs');
 require('./chunk-RDUHOW5V.cjs');
 
 /**
@@ -371,359 +371,331 @@ var RedisStorage = class {
 
 Object.defineProperty(exports, "SinapsEmbeddingModel", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.SinapsEmbeddingModel; }
+  get: function () { return chunkZ3PXM5YZ_cjs.SinapsEmbeddingModel; }
 });
 Object.defineProperty(exports, "SinapsLanguageModel", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.SinapsLanguageModel; }
+  get: function () { return chunkZ3PXM5YZ_cjs.SinapsLanguageModel; }
 });
 Object.defineProperty(exports, "SinapsLanguageModelV2", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.SinapsLanguageModelV2; }
+  get: function () { return chunkZ3PXM5YZ_cjs.SinapsLanguageModelV2; }
 });
 Object.defineProperty(exports, "SinapsLanguageModelV3", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.SinapsLanguageModelV3; }
+  get: function () { return chunkZ3PXM5YZ_cjs.SinapsLanguageModelV3; }
 });
 Object.defineProperty(exports, "convertPromptToSinapsMessages", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.convertPromptToSinapsMessages; }
+  get: function () { return chunkZ3PXM5YZ_cjs.convertPromptToSinapsMessages; }
 });
 Object.defineProperty(exports, "convertToolsAndMode", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.convertToolsAndMode; }
+  get: function () { return chunkZ3PXM5YZ_cjs.convertToolsAndMode; }
 });
 Object.defineProperty(exports, "convertV2CallOptions", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.convertV2CallOptions; }
+  get: function () { return chunkZ3PXM5YZ_cjs.convertV2CallOptions; }
 });
 Object.defineProperty(exports, "convertV2PromptToSinapsMessages", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.convertV2PromptToSinapsMessages; }
+  get: function () { return chunkZ3PXM5YZ_cjs.convertV2PromptToSinapsMessages; }
 });
 Object.defineProperty(exports, "createSinapsAI", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.createSinapsAI; }
+  get: function () { return chunkZ3PXM5YZ_cjs.createSinapsAI; }
 });
 Object.defineProperty(exports, "createSinapsAIV2", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.createSinapsAIV2; }
+  get: function () { return chunkZ3PXM5YZ_cjs.createSinapsAIV2; }
 });
 Object.defineProperty(exports, "createSinapsAIV3", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.createSinapsAIV3; }
+  get: function () { return chunkZ3PXM5YZ_cjs.createSinapsAIV3; }
 });
 Object.defineProperty(exports, "mapFinishReason", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.mapFinishReason; }
+  get: function () { return chunkZ3PXM5YZ_cjs.mapFinishReason; }
 });
 Object.defineProperty(exports, "sinapsai", {
   enumerable: true,
-  get: function () { return chunkFKBLVBQO_cjs.sinapsai; }
+  get: function () { return chunkZ3PXM5YZ_cjs.sinapsai; }
 });
 Object.defineProperty(exports, "AnySchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.AnySchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.AnySchemaNode; }
 });
 Object.defineProperty(exports, "ArraySchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.ArraySchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.ArraySchemaNode; }
 });
 Object.defineProperty(exports, "BatchExecutionError", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.BatchExecutionError; }
+  get: function () { return chunk2RYHG3G4_cjs.BatchExecutionError; }
 });
 Object.defineProperty(exports, "BooleanSchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.BooleanSchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.BooleanSchemaNode; }
 });
 Object.defineProperty(exports, "BudgetExceededError", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.BudgetExceededError; }
+  get: function () { return chunk2RYHG3G4_cjs.BudgetExceededError; }
 });
 Object.defineProperty(exports, "CanaryProber", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.CanaryProber; }
+  get: function () { return chunk2RYHG3G4_cjs.CanaryProber; }
 });
 Object.defineProperty(exports, "CircuitBreaker", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.CircuitBreaker; }
+  get: function () { return chunk2RYHG3G4_cjs.CircuitBreaker; }
 });
 Object.defineProperty(exports, "ClusteredSemanticCache", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.ClusteredSemanticCache; }
+  get: function () { return chunk2RYHG3G4_cjs.ClusteredSemanticCache; }
 });
 Object.defineProperty(exports, "ContextCompressor", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.ContextCompressor; }
+  get: function () { return chunk2RYHG3G4_cjs.ContextCompressor; }
 });
 Object.defineProperty(exports, "DEFAULT_CASCADE_TIERS", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.DEFAULT_CASCADE_TIERS; }
+  get: function () { return chunk2RYHG3G4_cjs.DEFAULT_CASCADE_TIERS; }
 });
 Object.defineProperty(exports, "DashboardServer", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.DashboardServer; }
+  get: function () { return chunk2RYHG3G4_cjs.DashboardServer; }
 });
 Object.defineProperty(exports, "DatasetDistiller", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.DatasetDistiller; }
+  get: function () { return chunk2RYHG3G4_cjs.DatasetDistiller; }
 });
 Object.defineProperty(exports, "EnumSchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.EnumSchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.EnumSchemaNode; }
 });
 Object.defineProperty(exports, "FRONTIER_CASCADE_PRESETS", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.FRONTIER_CASCADE_PRESETS; }
+  get: function () { return chunk2RYHG3G4_cjs.FRONTIER_CASCADE_PRESETS; }
 });
 Object.defineProperty(exports, "FRONTIER_CASCADE_TIERS", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.FRONTIER_CASCADE_TIERS; }
+  get: function () { return chunk2RYHG3G4_cjs.FRONTIER_CASCADE_TIERS; }
 });
 Object.defineProperty(exports, "GatewayRateLimitError", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.GatewayRateLimitError; }
+  get: function () { return chunk2RYHG3G4_cjs.GatewayRateLimitError; }
 });
 Object.defineProperty(exports, "GatewayRateLimiter", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.GatewayRateLimiter; }
+  get: function () { return chunk2RYHG3G4_cjs.GatewayRateLimiter; }
 });
 Object.defineProperty(exports, "HedgedExecutor", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.HedgedExecutor; }
+  get: function () { return chunk2RYHG3G4_cjs.HedgedExecutor; }
 });
 Object.defineProperty(exports, "KvCacheOptimizer", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.KvCacheOptimizer; }
+  get: function () { return chunk2RYHG3G4_cjs.KvCacheOptimizer; }
 });
 Object.defineProperty(exports, "LlmEvals", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.LlmEvals; }
+  get: function () { return chunk2RYHG3G4_cjs.LlmEvals; }
 });
 Object.defineProperty(exports, "LlmOptimizer", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.LlmOptimizer; }
+  get: function () { return chunk2RYHG3G4_cjs.LlmOptimizer; }
 });
 Object.defineProperty(exports, "NumberSchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.NumberSchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.NumberSchemaNode; }
 });
 Object.defineProperty(exports, "ObjectSchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.ObjectSchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.ObjectSchemaNode; }
 });
 Object.defineProperty(exports, "PIIGuardrails", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.PIIGuardrails; }
+  get: function () { return chunk2RYHG3G4_cjs.PIIGuardrails; }
 });
 Object.defineProperty(exports, "RealtimeClient", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.RealtimeClient; }
+  get: function () { return chunk2RYHG3G4_cjs.RealtimeClient; }
 });
 Object.defineProperty(exports, "RealtimeSession", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.RealtimeSession; }
+  get: function () { return chunk2RYHG3G4_cjs.RealtimeSession; }
 });
 Object.defineProperty(exports, "Router", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.Router; }
+  get: function () { return chunk2RYHG3G4_cjs.Router; }
 });
 Object.defineProperty(exports, "SchemaValidationError", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.SchemaValidationError; }
+  get: function () { return chunk2RYHG3G4_cjs.SchemaValidationError; }
 });
 Object.defineProperty(exports, "SecurityGuardrailError", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.SecurityGuardrailError; }
+  get: function () { return chunk2RYHG3G4_cjs.SecurityGuardrailError; }
 });
 Object.defineProperty(exports, "SecurityGuardrails", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.SecurityGuardrails; }
+  get: function () { return chunk2RYHG3G4_cjs.SecurityGuardrails; }
 });
 Object.defineProperty(exports, "SinapsClient", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.SinapsClient; }
+  get: function () { return chunk2RYHG3G4_cjs.SinapsClient; }
 });
 Object.defineProperty(exports, "SpeculativeStreamVerifier", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.SpeculativeStreamVerifier; }
+  get: function () { return chunk2RYHG3G4_cjs.SpeculativeStreamVerifier; }
 });
 Object.defineProperty(exports, "StringSchemaNode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.StringSchemaNode; }
+  get: function () { return chunk2RYHG3G4_cjs.StringSchemaNode; }
 });
 Object.defineProperty(exports, "VirtualKeyError", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.VirtualKeyError; }
+  get: function () { return chunk2RYHG3G4_cjs.VirtualKeyError; }
 });
 Object.defineProperty(exports, "VirtualKeyManager", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.VirtualKeyManager; }
+  get: function () { return chunk2RYHG3G4_cjs.VirtualKeyManager; }
 });
 Object.defineProperty(exports, "VisionOptimizer", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.VisionOptimizer; }
+  get: function () { return chunk2RYHG3G4_cjs.VisionOptimizer; }
 });
 Object.defineProperty(exports, "accumulateStream", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.accumulateStream; }
+  get: function () { return chunk2RYHG3G4_cjs.accumulateStream; }
 });
 Object.defineProperty(exports, "canonicalizeTools", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.canonicalizeTools; }
+  get: function () { return chunk2RYHG3G4_cjs.canonicalizeTools; }
 });
 Object.defineProperty(exports, "deduplicateSystemInstructions", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.deduplicateSystemInstructions; }
+  get: function () { return chunk2RYHG3G4_cjs.deduplicateSystemInstructions; }
 });
 Object.defineProperty(exports, "estimateMessageTokens", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.estimateMessageTokens; }
+  get: function () { return chunk2RYHG3G4_cjs.estimateMessageTokens; }
 });
 Object.defineProperty(exports, "estimateTextTokens", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.estimateTextTokens; }
+  get: function () { return chunk2RYHG3G4_cjs.estimateTextTokens; }
 });
 Object.defineProperty(exports, "estimateTotalTokens", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.estimateTotalTokens; }
+  get: function () { return chunk2RYHG3G4_cjs.estimateTotalTokens; }
 });
 Object.defineProperty(exports, "evaluateResponseConfidence", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.evaluateResponseConfidence; }
+  get: function () { return chunk2RYHG3G4_cjs.evaluateResponseConfidence; }
 });
 Object.defineProperty(exports, "executeBatch", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.executeBatch; }
+  get: function () { return chunk2RYHG3G4_cjs.executeBatch; }
 });
 Object.defineProperty(exports, "exportOtelTraces", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.exportOtelTraces; }
+  get: function () { return chunk2RYHG3G4_cjs.exportOtelTraces; }
 });
 Object.defineProperty(exports, "formatOtelMetrics", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.formatOtelMetrics; }
+  get: function () { return chunk2RYHG3G4_cjs.formatOtelMetrics; }
 });
 Object.defineProperty(exports, "formatPrometheusMetrics", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.formatPrometheusMetrics; }
+  get: function () { return chunk2RYHG3G4_cjs.formatPrometheusMetrics; }
 });
 Object.defineProperty(exports, "generateSpanId", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.generateSpanId; }
+  get: function () { return chunk2RYHG3G4_cjs.generateSpanId; }
 });
 Object.defineProperty(exports, "generateTraceId", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.generateTraceId; }
+  get: function () { return chunk2RYHG3G4_cjs.generateTraceId; }
 });
 Object.defineProperty(exports, "isSinapsSchema", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.isSinapsSchema; }
+  get: function () { return chunk2RYHG3G4_cjs.isSinapsSchema; }
 });
 Object.defineProperty(exports, "isStandardSchema", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.isStandardSchema; }
+  get: function () { return chunk2RYHG3G4_cjs.isStandardSchema; }
 });
 Object.defineProperty(exports, "isZodSchema", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.isZodSchema; }
+  get: function () { return chunk2RYHG3G4_cjs.isZodSchema; }
 });
 Object.defineProperty(exports, "jsonSchema", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.jsonSchema; }
+  get: function () { return chunk2RYHG3G4_cjs.jsonSchema; }
 });
 Object.defineProperty(exports, "minifyProsePreservingCode", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.minifyProsePreservingCode; }
+  get: function () { return chunk2RYHG3G4_cjs.minifyProsePreservingCode; }
 });
 Object.defineProperty(exports, "s", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.s; }
+  get: function () { return chunk2RYHG3G4_cjs.s; }
 });
 Object.defineProperty(exports, "toOtelTracePayload", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.toOtelTracePayload; }
+  get: function () { return chunk2RYHG3G4_cjs.toOtelTracePayload; }
 });
 Object.defineProperty(exports, "toStandardJsonSchema", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.toStandardJsonSchema; }
+  get: function () { return chunk2RYHG3G4_cjs.toStandardJsonSchema; }
 });
 Object.defineProperty(exports, "tool", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.tool; }
+  get: function () { return chunk2RYHG3G4_cjs.tool; }
 });
 Object.defineProperty(exports, "validateSchema", {
   enumerable: true,
-  get: function () { return chunkQEKFSB72_cjs.validateSchema; }
-});
-Object.defineProperty(exports, "Bm25Index", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.Bm25Index; }
-});
-Object.defineProperty(exports, "CognitiveBrain", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.CognitiveBrain; }
-});
-Object.defineProperty(exports, "EpisodicMemory", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.EpisodicMemory; }
-});
-Object.defineProperty(exports, "FaithfulnessSentinel", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.FaithfulnessSentinel; }
-});
-Object.defineProperty(exports, "HybridRagEngine", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.HybridRagEngine; }
-});
-Object.defineProperty(exports, "KnowledgeGraph", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.KnowledgeGraph; }
-});
-Object.defineProperty(exports, "chunkDocument", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.chunkDocument; }
-});
-Object.defineProperty(exports, "reciprocalRankFusion", {
-  enumerable: true,
-  get: function () { return chunkFXM6QR2P_cjs.reciprocalRankFusion; }
+  get: function () { return chunk2RYHG3G4_cjs.validateSchema; }
 });
 Object.defineProperty(exports, "AutonomousDriftHealer", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.AutonomousDriftHealer; }
+  get: function () { return chunkEOEGTPUB_cjs.AutonomousDriftHealer; }
 });
 Object.defineProperty(exports, "MCP_PROTOCOL_VERSION", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.MCP_PROTOCOL_VERSION; }
+  get: function () { return chunkEOEGTPUB_cjs.MCP_PROTOCOL_VERSION; }
 });
 Object.defineProperty(exports, "MCP_SUPPORTED_PROTOCOL_VERSIONS", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.MCP_SUPPORTED_PROTOCOL_VERSIONS; }
+  get: function () { return chunkEOEGTPUB_cjs.MCP_SUPPORTED_PROTOCOL_VERSIONS; }
 });
 Object.defineProperty(exports, "McpClientConnector", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.McpClientConnector; }
+  get: function () { return chunkEOEGTPUB_cjs.McpClientConnector; }
 });
 Object.defineProperty(exports, "McpToolBridge", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.McpToolBridge; }
+  get: function () { return chunkEOEGTPUB_cjs.McpToolBridge; }
 });
 Object.defineProperty(exports, "coerceToolArguments", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.coerceToolArguments; }
+  get: function () { return chunkEOEGTPUB_cjs.coerceToolArguments; }
 });
 Object.defineProperty(exports, "extractBalancedJson", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.extractBalancedJson; }
+  get: function () { return chunkEOEGTPUB_cjs.extractBalancedJson; }
 });
 Object.defineProperty(exports, "extractJsonFromText", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.extractJsonFromText; }
+  get: function () { return chunkEOEGTPUB_cjs.extractJsonFromText; }
 });
 Object.defineProperty(exports, "tryExtractJson", {
   enumerable: true,
-  get: function () { return chunkUXDEFCQW_cjs.tryExtractJson; }
+  get: function () { return chunkEOEGTPUB_cjs.tryExtractJson; }
+});
+Object.defineProperty(exports, "tryParsePartialJson", {
+  enumerable: true,
+  get: function () { return chunkEOEGTPUB_cjs.tryParsePartialJson; }
 });
 Object.defineProperty(exports, "ANTHROPIC_AVAILABILITY_FALLBACKS", {
   enumerable: true,
@@ -965,57 +937,93 @@ Object.defineProperty(exports, "linkAbortSignal", {
   enumerable: true,
   get: function () { return chunkGH6B7K2T_cjs.linkAbortSignal; }
 });
+Object.defineProperty(exports, "Bm25Index", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.Bm25Index; }
+});
+Object.defineProperty(exports, "CognitiveBrain", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.CognitiveBrain; }
+});
+Object.defineProperty(exports, "EpisodicMemory", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.EpisodicMemory; }
+});
+Object.defineProperty(exports, "FaithfulnessSentinel", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.FaithfulnessSentinel; }
+});
+Object.defineProperty(exports, "HybridRagEngine", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.HybridRagEngine; }
+});
+Object.defineProperty(exports, "KnowledgeGraph", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.KnowledgeGraph; }
+});
+Object.defineProperty(exports, "chunkDocument", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.chunkDocument; }
+});
+Object.defineProperty(exports, "reciprocalRankFusion", {
+  enumerable: true,
+  get: function () { return chunkFXM6QR2P_cjs.reciprocalRankFusion; }
+});
 Object.defineProperty(exports, "AgentPersonaRegistry", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.AgentPersonaRegistry; }
+  get: function () { return chunkFI6KNWUJ_cjs.AgentPersonaRegistry; }
 });
 Object.defineProperty(exports, "AgentSwarm", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.AgentSwarm; }
+  get: function () { return chunkFI6KNWUJ_cjs.AgentSwarm; }
 });
 Object.defineProperty(exports, "AgentWalletExceededError", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.AgentWalletExceededError; }
+  get: function () { return chunkFI6KNWUJ_cjs.AgentWalletExceededError; }
 });
 Object.defineProperty(exports, "ConsensusEngine", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.ConsensusEngine; }
+  get: function () { return chunkFI6KNWUJ_cjs.ConsensusEngine; }
 });
 Object.defineProperty(exports, "DurableWorkflowEngine", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.DurableWorkflowEngine; }
+  get: function () { return chunkFI6KNWUJ_cjs.DurableWorkflowEngine; }
 });
 Object.defineProperty(exports, "InMemoryStorage", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.InMemoryStorage; }
+  get: function () { return chunkFI6KNWUJ_cjs.InMemoryStorage; }
 });
 Object.defineProperty(exports, "SemanticRouter", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.SemanticRouter; }
+  get: function () { return chunkFI6KNWUJ_cjs.SemanticRouter; }
 });
 Object.defineProperty(exports, "SwarmContext", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.SwarmContext; }
+  get: function () { return chunkFI6KNWUJ_cjs.SwarmContext; }
 });
 Object.defineProperty(exports, "TournamentConsensusEngine", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.TournamentConsensusEngine; }
+  get: function () { return chunkFI6KNWUJ_cjs.TournamentConsensusEngine; }
 });
 Object.defineProperty(exports, "calculatePairwiseSimilarity", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.calculatePairwiseSimilarity; }
+  get: function () { return chunkFI6KNWUJ_cjs.calculatePairwiseSimilarity; }
 });
 Object.defineProperty(exports, "computeTermFrequencyVector", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.computeTermFrequencyVector; }
+  get: function () { return chunkFI6KNWUJ_cjs.computeTermFrequencyVector; }
 });
 Object.defineProperty(exports, "createFastSemanticEmbedding", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.createFastSemanticEmbedding; }
+  get: function () { return chunkFI6KNWUJ_cjs.createFastSemanticEmbedding; }
 });
 Object.defineProperty(exports, "deepMergeContext", {
   enumerable: true,
-  get: function () { return chunk75BKP5Q4_cjs.deepMergeContext; }
+  get: function () { return chunkFI6KNWUJ_cjs.deepMergeContext; }
+});
+Object.defineProperty(exports, "SINAPSAI_VERSION", {
+  enumerable: true,
+  get: function () { return chunkWQAWQACW_cjs.SINAPSAI_VERSION; }
 });
 Object.defineProperty(exports, "cosineSimilarity", {
   enumerable: true,
@@ -1024,10 +1032,6 @@ Object.defineProperty(exports, "cosineSimilarity", {
 Object.defineProperty(exports, "extractPromptText", {
   enumerable: true,
   get: function () { return chunkSQYIGFDL_cjs.extractPromptText; }
-});
-Object.defineProperty(exports, "SINAPSAI_VERSION", {
-  enumerable: true,
-  get: function () { return chunkSMYSGG7U_cjs.SINAPSAI_VERSION; }
 });
 exports.BudgetGuardrails = BudgetGuardrails;
 exports.CloudflareKVStorage = CloudflareKVStorage;

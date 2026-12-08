@@ -1160,5 +1160,71 @@ describe('SinapsClient.runWithTools', () => {
       expect(elicitRes.result.action).toBe('accept');
       expect(elicitRes.result.content.confirmed).toBe(true);
     });
+
+    it('supports resource templates (resources/templates/list) and resource subscriptions', async () => {
+      const bridge = new McpToolBridge();
+      bridge.registerResourceTemplate({
+        uriTemplate: 'sinaps://tenants/{tenantId}/stats',
+        name: 'Tenant Stats Template',
+        mimeType: 'application/json',
+        read: ({ tenantId }) => JSON.stringify({ tenantId, active: true }),
+      });
+
+      const initRes = await bridge.handleJsonRpc({
+        jsonrpc: '2.0',
+        id: 40,
+        method: 'initialize',
+        params: { protocolVersion: '2025-06-18' },
+      });
+      expect(initRes.result.capabilities.resources).toEqual({
+        subscribe: true,
+      });
+
+      const tplList = await bridge.handleJsonRpc({
+        jsonrpc: '2.0',
+        id: 41,
+        method: 'resources/templates/list',
+      });
+      expect(tplList.result.resourceTemplates).toHaveLength(1);
+      expect(tplList.result.resourceTemplates[0].uriTemplate).toBe(
+        'sinaps://tenants/{tenantId}/stats',
+      );
+
+      const readRes = await bridge.handleJsonRpc({
+        jsonrpc: '2.0',
+        id: 42,
+        method: 'resources/read',
+        params: { uri: 'sinaps://tenants/acme/stats' },
+      });
+      expect(JSON.parse(readRes.result.contents[0].text)).toEqual({
+        tenantId: 'acme',
+        active: true,
+      });
+
+      const updatedUris: string[] = [];
+      const unsub = bridge.onResourceUpdated((uri) => updatedUris.push(uri));
+
+      await bridge.handleJsonRpc({
+        jsonrpc: '2.0',
+        id: 43,
+        method: 'resources/subscribe',
+        params: { uri: 'sinaps://tenants/acme/stats' },
+      });
+      expect(bridge.notifyResourceUpdated('sinaps://tenants/acme/stats')).toBe(
+        true,
+      );
+      expect(updatedUris).toEqual(['sinaps://tenants/acme/stats']);
+
+      await bridge.handleJsonRpc({
+        jsonrpc: '2.0',
+        id: 44,
+        method: 'resources/unsubscribe',
+        params: { uri: 'sinaps://tenants/acme/stats' },
+      });
+      expect(bridge.notifyResourceUpdated('sinaps://tenants/acme/stats')).toBe(
+        false,
+      );
+      unsub();
+    });
   });
 });

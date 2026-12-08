@@ -1649,5 +1649,61 @@ describe('SinapsClient', () => {
       expect(result.data).toEqual({ invoiceId: 'INV-01', amountUsd: 249.5 });
       expect(generateMock).toHaveBeenCalledTimes(2);
     });
+
+    it('streams partial structured objects via streamStructured and validates on completion', async () => {
+      const { s } = await import('../utils/schema.js');
+      const UserSchema = s.object({
+        name: s.string(),
+        role: s.string(),
+      });
+
+      const client = new SinapsClient({
+        providers: [
+          {
+            id: 'mock-stream-structured',
+            name: 'MockStreamStructured',
+            generateContent: vi.fn().mockImplementation(async function* () {
+              yield {
+                id: 'c1',
+                model: 'qwen3-turbo',
+                choices: [
+                  {
+                    delta: { content: '{"name":"Ali' },
+                    finishReason: null,
+                  },
+                ],
+              };
+              yield {
+                id: 'c2',
+                model: 'qwen3-turbo',
+                choices: [
+                  {
+                    delta: { content: 'ce","role":"admin"}' },
+                    finishReason: 'stop',
+                  },
+                ],
+              };
+            }),
+          },
+        ],
+      });
+
+      const partials: Array<Record<string, unknown> | null> = [];
+      let finalData: { name: string; role: string } | undefined;
+
+      for await (const frame of client.chat.completions.streamStructured({
+        model: 'qwen3-turbo',
+        messages: [{ role: 'user', content: 'Extract user' }],
+        schema: UserSchema,
+      })) {
+        partials.push(frame.partial as Record<string, unknown> | null);
+        if (frame.done) {
+          finalData = frame.data;
+        }
+      }
+
+      expect(partials[0]).toEqual({ name: 'Ali' });
+      expect(finalData).toEqual({ name: 'Alice', role: 'admin' });
+    });
   });
 });

@@ -372,15 +372,41 @@ export class VirtualKeyManager {
     this.usageWindows.set(record.id, history);
 
     if (record.maxRpm !== undefined) {
-      const windowRequests = history.reduce((sum, e) => sum + e.requests, 0);
-      if (windowRequests >= record.maxRpm) {
-        return {
-          allowed: false,
-          statusCode: 429,
-          reason: `RPM limit (${record.maxRpm}/min) exceeded for virtual key '${record.name}'`,
-          keyId: record.id,
-          tenantId: record.tenantId,
-        };
+      if (this.storage) {
+        const minuteBucket = Math.floor(now / 60_000);
+        const rpmStorageKey = `${this.namespace}:rpm:${record.id}:${minuteBucket}`;
+        const existingRpm =
+          (await this.storage.get<number>(rpmStorageKey)) ?? 0;
+        if (existingRpm >= record.maxRpm) {
+          return {
+            allowed: false,
+            statusCode: 429,
+            reason: `RPM limit (${record.maxRpm}/min) exceeded for virtual key '${record.name}'`,
+            keyId: record.id,
+            tenantId: record.tenantId,
+          };
+        }
+        const incrementedRpm = await this.storage.increment(rpmStorageKey, 120);
+        if (incrementedRpm > record.maxRpm) {
+          return {
+            allowed: false,
+            statusCode: 429,
+            reason: `RPM limit (${record.maxRpm}/min) exceeded for virtual key '${record.name}'`,
+            keyId: record.id,
+            tenantId: record.tenantId,
+          };
+        }
+      } else {
+        const windowRequests = history.reduce((sum, e) => sum + e.requests, 0);
+        if (windowRequests >= record.maxRpm) {
+          return {
+            allowed: false,
+            statusCode: 429,
+            reason: `RPM limit (${record.maxRpm}/min) exceeded for virtual key '${record.name}'`,
+            keyId: record.id,
+            tenantId: record.tenantId,
+          };
+        }
       }
     }
 

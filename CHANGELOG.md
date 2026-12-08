@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.0] - 2026-12-08
+### Added
+- **Atomic Distributed RPM Enforcement (`VirtualKeyManager`)**: Added `StateStorage.increment()` per-minute bucket tracking when `storage` is configured, preventing race conditions across concurrent Edge/Node workers, plus fixed `recordSpend()` so post-response token accounting no longer double-counts RPM.
+- **Realtime Auto-Reconnect, Heartbeat & Binary Frame Decoding (`RealtimeClient`)**: Added `autoReconnect`, `maxReconnectAttempts`, `reconnectDelayMs`, `heartbeatIntervalMs`, `onReconnecting`, `onReconnected`, and Web Standards `TextDecoder`/`Blob` decoding for binary UTF-8 WebSocket frames.
+- **MCP `2025-06-18` Resource Templates & Subscriptions (`McpToolBridge`)**: Added `registerResourceTemplate()`, `listResourceTemplates()`, `resources/templates/list`, URI template parameter matching in `resources/read`, `resources/subscribe`, `resources/unsubscribe`, `onResourceUpdated()`, and `notifyResourceUpdated()`.
+- **Streaming Partial Structured Outputs (`client.chat.completions.streamStructured<T>()`, `tryParsePartialJson`)**: Incremental partial JSON parsing during SSE streaming with final schema validation on stream completion.
+- **Subpath Edge Certification & Documentation Sync**: Added modular subpath barrel verification in `EdgeRuntime.test.ts` and synchronized `examples/README.md`, `llms.txt`, `llms-full.txt`, `README.md`, `README.id.md`, and `TECH_DEBT_REPORT.md` (698/698 tests passing across 68 suites).
+
 ## [4.0.0] - 2026-11-25
 ### Added
 - **Edge-Pure Architecture & Modular Subpath Exports (`sinapsai/providers`, `sinapsai/mcp`, `sinapsai/rag`, `sinapsai/swarm`)**:

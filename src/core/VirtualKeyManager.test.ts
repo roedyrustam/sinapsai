@@ -201,4 +201,25 @@ describe('VirtualKeyManager (Multi-Tenant Virtual API Keys)', () => {
     expect(auth3.allowed).toBe(false);
     expect(auth3.statusCode).toBe(429);
   });
+
+  it('enforces atomic distributed RPM limits across workers via StateStorage.increment', async () => {
+    const sharedStorage = new InMemoryStorage({ autoSweep: false });
+    const workerA = new VirtualKeyManager({ storage: sharedStorage });
+    const workerB = new VirtualKeyManager({ storage: sharedStorage });
+
+    const { apiKey } = await workerA.issueKey({
+      name: 'Distributed RPM Tenant',
+      tenantId: 'tenant-dist-rpm',
+      maxRpm: 2,
+    });
+
+    expect((await workerA.authorizeRequest(apiKey)).allowed).toBe(true);
+    expect((await workerB.authorizeRequest(apiKey)).allowed).toBe(true);
+
+    const blocked = await workerA.authorizeRequest(apiKey);
+    expect(blocked.allowed).toBe(false);
+    expect(blocked.statusCode).toBe(429);
+
+    sharedStorage.destroy();
+  });
 });

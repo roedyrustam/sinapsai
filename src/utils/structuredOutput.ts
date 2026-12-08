@@ -141,3 +141,70 @@ export function tryExtractJson<T = unknown>(text: string): T | null {
     return null;
   }
 }
+
+/**
+ * Best-effort incremental parser for streaming partial JSON payloads.
+ * Closes unclosed strings and open brackets/braces so UI/agents can render
+ * partial structured objects while tokens are still arriving.
+ */
+export function tryParsePartialJson<T = unknown>(text: string): T | null {
+  if (!text || typeof text !== 'string') return null;
+
+  const complete = tryExtractJson<T>(text);
+  if (complete !== null) return complete;
+
+  const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*)$/i);
+  const candidate = (fenceMatch?.[1] ?? text).trim();
+  const startIdx = candidate.search(/[{[]/);
+  if (startIdx === -1) return null;
+
+  const slice = candidate.slice(startIdx);
+  const stack: string[] = [];
+  let inString = false;
+  let isEscaped = false;
+
+  for (let i = 0; i < slice.length; i++) {
+    const ch = slice[i];
+    if (isEscaped) {
+      isEscaped = false;
+      continue;
+    }
+    if (ch === '\\' && inString) {
+      isEscaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (!inString) {
+      if (ch === '{') stack.push('}');
+      else if (ch === '[') stack.push(']');
+      else if (ch === '}' || ch === ']') stack.pop();
+    }
+  }
+
+  let repaired = slice;
+  if (inString) {
+    if (isEscaped) repaired = repaired.slice(0, -1);
+    repaired += '"';
+  }
+
+  const closers = stack.reverse().join('');
+  const attempts = [
+    `${repaired}${closers}`,
+    `${repaired.replace(/,\s*$/, '')}${closers}`,
+    `${repaired.replace(/,\s*"[^"]*"\s*:\s*$/, '')}${closers}`,
+    `${repaired.replace(/,\s*"[^"]*"\s*$/, '')}${closers}`,
+  ];
+
+  for (const attempt of attempts) {
+    try {
+      return JSON.parse(attempt) as T;
+    } catch {
+      // Try next repair heuristic
+    }
+  }
+
+  return null;
+}
